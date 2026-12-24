@@ -1,3 +1,7 @@
+import random
+import chess
+
+
 def evaluate_board(board):
   if board.is_checkmate():
     return -9999 if board.turn == chess.WHITE else 9999
@@ -26,7 +30,7 @@ def alphabeta(board, depth, alpha, beta, maximizing_player):
     return evaluate_board(board)
 
   if maximizing_player:
-    max_eval = -float('inf')
+    max_eval = -float("inf")
     for move in board.legal_moves:
       board.push(move)
       evaluation = alphabeta(board, depth - 1, alpha, beta, False)
@@ -37,7 +41,7 @@ def alphabeta(board, depth, alpha, beta, maximizing_player):
         break
     return max_eval
   else:
-    min_eval = float('inf')
+    min_eval = float("inf")
     for move in board.legal_moves:
       board.push(move)
       evaluation = alphabeta(board, depth - 1, alpha, beta, True)
@@ -51,9 +55,9 @@ def alphabeta(board, depth, alpha, beta, maximizing_player):
 
 def get_best_move(board, depth):
   best_move = None
-  best_value = -float('inf') if board.turn == chess.WHITE else float('inf')
-  alpha = -float('inf')
-  beta = float('inf')
+  best_value = -float("inf") if board.turn == chess.WHITE else float("inf")
+  alpha = -float("inf")
+  beta = float("inf")
 
   for move in board.legal_moves:
     board.push(move)
@@ -75,3 +79,11 @@ def get_best_move(board, depth):
   return best_move
 
 
+board = chess.Board()
+print("Yasal hamleler:", list(board.legal_moves))
+
+best_move = get_best_move(board, depth=3)
+if best_move:
+  board.push(best_move)
+  print("Botun hamlesi:", best_move)
+  print(board)
